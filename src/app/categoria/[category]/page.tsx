@@ -3,16 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import {
-  CATEGORIES,
   getCategoryInfo,
   getExamsByCategory,
 } from "@/lib/exam-factory";
 import { ExamCard } from "@/components/ExamCard";
 import { ExamCategoryId } from "@/lib/types";
 
-export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ category: c.id }));
-}
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,

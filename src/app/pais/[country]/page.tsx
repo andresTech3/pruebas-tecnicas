@@ -3,15 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import {
-  COUNTRIES,
   getCountryInfo,
   getExamsByCountry,
 } from "@/lib/exam-factory";
 import { ExamCard } from "@/components/ExamCard";
 
-export function generateStaticParams() {
-  return COUNTRIES.map((c) => ({ country: c.slug }));
-}
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,

@@ -3,18 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight, ArrowRight } from "lucide-react";
 import {
-  getAllTopicDrills,
   getTopicDrill,
   getTopicsForExam,
 } from "@/lib/exam-factory";
 import { ExamSimulator } from "@/components/ExamSimulator";
 
-export function generateStaticParams() {
-  return getAllTopicDrills().map((d) => ({
-    slug: d.examSlug,
-    topicSlug: d.topicSlug,
-  }));
-}
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,

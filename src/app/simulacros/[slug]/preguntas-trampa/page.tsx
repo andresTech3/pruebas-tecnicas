@@ -9,15 +9,12 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import {
-  ALL_EXAMS,
   getExamBySlug,
   getTrickQuestionsForExam,
 } from "@/lib/exam-factory";
 import { ExamSimulator } from "@/components/ExamSimulator";
 
-export function generateStaticParams() {
-  return ALL_EXAMS.map((exam) => ({ slug: exam.slug }));
-}
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,

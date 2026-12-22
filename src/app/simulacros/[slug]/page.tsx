@@ -14,7 +14,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import {
-  ALL_EXAMS,
   getCategoryInfo,
   getExamBySlug,
   getRelatedExams,
@@ -23,9 +22,7 @@ import {
 import { ExamSimulator } from "@/components/ExamSimulator";
 import { ExamCard } from "@/components/ExamCard";
 
-export function generateStaticParams() {
-  return ALL_EXAMS.map((exam) => ({ slug: exam.slug }));
-}
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,
