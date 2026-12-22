@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 interface AnalyticsData {
   totalViews: number;
@@ -74,6 +75,10 @@ function classifyReferrer(ref: string): string {
 }
 
 export async function GET() {
+  const authenticated = await isAdminAuthenticated();
+  if (!authenticated) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   const data = readStore();
   return NextResponse.json(data);
 }

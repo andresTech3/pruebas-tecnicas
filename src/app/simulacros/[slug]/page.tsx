@@ -274,14 +274,14 @@ export default async function ExamPage({
 
           <div className="mt-6">
             <Link
-              href="/fabrica"
+              href={`/simulacros/${exam.slug}/preguntas-trampa`}
               className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-blue-700 hover:bg-blue-50 transition-colors"
             >
               <span>{exam.contextualOffer.ctaLabel}</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </Link>
             <p className="mt-2 text-[11px] text-blue-200 text-center">
-              Slot contextual configurable por país desde Mi Fábrica
+              Guía gratuita actualizada {exam.year}
             </p>
           </div>
         </aside>

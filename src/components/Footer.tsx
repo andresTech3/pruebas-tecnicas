@@ -82,8 +82,8 @@ export function Footer() {
             </h3>
             <ul className="space-y-2 text-sm text-slate-600">
               <li>
-                <Link href="/fabrica" className="hover:text-blue-600">
-                  Panel Mi Fábrica
+                <Link href="/preguntas-trampa" className="hover:text-blue-600">
+                  Preguntas Trampa
                 </Link>
               </li>
               <li>

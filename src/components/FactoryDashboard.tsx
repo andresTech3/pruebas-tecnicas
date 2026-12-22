@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   BarChart3,
@@ -13,6 +14,7 @@ import {
   Film,
   Globe2,
   Layers,
+  LogOut,
   RefreshCw,
   Sparkles,
 } from "lucide-react";
@@ -66,12 +68,18 @@ export function FactoryDashboard({
   reelScripts: ReelScriptItem[];
   publishedSlugs: Array<{ slug: string; title: string; countryFlag: string; questions: number }>;
 }) {
+  const router = useRouter();
   const [tab, setTab] = useState<TabId>("visitas");
   const [analytics, setAnalytics] = useState<LiveAnalytics | null>(null);
   const [loading, setLoading] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Revenue Simulator State (clearly labeled as projection, inspired by video 15:20)
+  const handleLogout = async () => {
+    await fetch("/api/admin-auth", { method: "DELETE" });
+    router.refresh();
+  };
+
+  // Optional goal calculator (explicitly separated from real $0.00 revenue)
   const [dailyVisits, setDailyVisits] = useState<number>(2500);
   const [adsenseCpm, setAdsenseCpm] = useState<number>(3.5);
   const [proConversionPct, setProConversionPct] = useState<number>(0.4);
@@ -143,14 +151,24 @@ export function FactoryDashboard({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={loadAnalytics}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700 cursor-pointer"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-          <span>Actualizar datos</span>
-        </button>
+        <div className="flex items-center gap-2 self-start">
+          <button
+            type="button"
+            onClick={loadAnalytics}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700 cursor-pointer"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+            <span>Actualizar datos</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Salir</span>
+          </button>
+        </div>
       </div>
 
       {/* Tabs */}
@@ -409,13 +427,30 @@ export function FactoryDashboard({
         </div>
       )}
 
-      {/* TAB 3: INGRESOS & SIMULADOR */}
+      {/* TAB 3: INGRESOS REALES + CALCULADORA DE METAS */}
       {tab === "ingresos" && (
         <div className="space-y-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Ingresos Reales Confirmados (Hoy)
+              </div>
+              <div className="mt-1 text-3xl font-extrabold text-slate-900 tabular-nums">
+                $0.00 USD
+              </div>
+              <p className="mt-1 text-xs text-slate-500">
+                Aún no hay pasarela de pagos, AdSense ni afiliados conectados. Aquí solo verás
+                dinero real cuando conectes tus cuentas de monetización.
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
+              Monetización pendiente
+            </span>
+          </div>
+
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
-            <strong>Transparencia (igual que en el video):</strong> Este panel es un{" "}
-            <strong>simulador matemático de proyección</strong> para planificar metas de tráfico y
-            conversión combinando AdSense + Afiliación contextual + Pase Pro (\$9 pago único).
+            <strong>Calculadora de Metas (solo referencia matemática, NO son ingresos reales):</strong>{" "}
+            Úsala únicamente para estimar cuántas visitas reales necesitarías en el futuro.
           </div>
 
           {/* Preset Buttons */}
